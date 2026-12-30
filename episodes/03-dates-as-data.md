@@ -225,12 +225,14 @@ So, can you convert all your dates into DOY format? Well, in Excel, here's a use
 
 ### Storing dates as a single string {#str}
 
-Another alternative could be to convert the date string
-into a single string using the `YYYYMMDD` format.
-For example the date `March 24, 2015` would become `20150324`.
-This option also works for datetimes using the `YYYYMMDDhhmmss` format.
-So the datetime `March 24, 2015 17:25:35` would
-become `20150324172535`, where:
+Another alternative is to store dates as strings following the
+**ISO 8601** international standard (summarized in the
+[W3C Date and Time Formats profile](https://www.w3.org/TR/NOTE-datetime)),
+which orders date components from largest to smallest unit: `YYYY-MM-DD`
+(for example, `March 24, 2015` becomes `2015-03-24`), or the compact form
+`YYYYMMDD` (`20150324`). This option also extends to datetimes using
+`YYYY-MM-DDThh:mm:ss` or `YYYYMMDDhhmmss`, so `March 24, 2015 17:25:35`
+becomes `2015-03-24T17:25:35` or `20150324172535`, where:
 
 YYYY:   the full year, i.e. 2015  
 MM:     the month, i.e. 03  
@@ -239,13 +241,26 @@ hh:     hour of day, i.e. 17
 mm:     minutes, i.e. 25  
 ss:     seconds, i.e. 35
 
-Such strings will be correctly sorted in ascending or descending order, and by
-knowing the format they can then be correctly processed by the receiving
-software.
+ISO 8601 is widely adopted across scientific and software ecosystems because it
+provides an unambiguous, machine-readable representation of dates:
+
+- It removes regional ambiguity between formats such as `MM/DD/YYYY` and
+  `DD/MM/YYYY` (for example, `03/04/2015`).
+- Because components run from largest unit (year) to smallest unit (day or
+  second) with zero-padded values, alphabetical sorting matches chronological
+  order automatically.
+- Analysis tools such as R, Python, and SQL databases parse ISO 8601 strings
+  consistently without depending on locale settings.
+
+Note that if you type a hyphenated `YYYY-MM-DD` string directly into Excel,
+Excel may still recognize it as a date and convert it into an internal serial
+number unless the column is explicitly formatted as Text (or you use `YYYYMMDD`
+or separate `YEAR`, `MONTH`, `DAY` columns).
 
 :::::::::::::::::::::::::::::::::::::::: keypoints
 
 - Treating dates as multiple pieces of data rather than one makes them easier to handle.
+- When storing dates in a single column, use an unambiguous machine-readable format such as ISO 8601 (`YYYY-MM-DD` or `YYYYMMDD`) formatted as text.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
